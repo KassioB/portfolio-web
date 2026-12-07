@@ -1,75 +1,89 @@
-"use client"
-
+import Image from "next/image"
+import { ArrowRight, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ArrowDown } from "lucide-react"
+import { Container } from "@/components/ui/section"
+import { getSection, site } from "@/content/site"
+import { SocialLinks } from "./social-links"
 
 export function Hero() {
-  return (
-    <section className="relative isolate min-h-screen flex items-center pt-16 overflow-hidden">
-      {/* Background Grid Pattern */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(rgba(100,100,200,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(100,100,200,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      
-      {/* Floating Code Elements */}
-      <div className="absolute top-1/4 right-[10%] z-10 text-muted-foreground/20 font-mono text-sm hidden lg:block select-none">
-        <div>{'<html>'}</div>
-        <div className="ml-4">{'<TypeScript />'}</div>
-        <div className="ml-4">{'Front-End'}</div>
-        <div className="ml-8">{'<state html>'}</div>
-        <div className="ml-4">{'Grid'}</div>
-        <div>{'</html>'}</div>
-      </div>
+  const projects = getSection("projects")
+  const contact = getSection("contact")
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="space-y-6 text-center lg:text-left">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
-              <span className="text-primary">DESENVOLVEDOR</span>
-              <br />
-              <span className="text-primary">FRONTEND</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-md mx-auto lg:mx-0 leading-relaxed">
-              Eu sou o Kássio Bezerra – um <span className="text-accent underline underline-offset-4">desenvolvedor web</span> comprometido em construir aplicações intuitivas, focadas no usuário e com um design moderno e limpo.
+  return (
+    <section
+      id="inicio"
+      aria-labelledby="inicio-title"
+      className="relative isolate overflow-hidden pb-4 pt-[calc(var(--header-height)+3rem)] md:pb-8 md:pt-[calc(var(--header-height)+5rem)]"
+    >
+      {/* Fundo: grade sutil com máscara radial + brilho do acento */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:56px_56px] opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_30%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+      />
+
+      <Container className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <div className="order-last lg:order-first">
+          {site.availability.show ? (
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 font-mono text-xs text-accent">
+              <span aria-hidden="true" className="relative flex size-2">
+                <span className="absolute inline-flex size-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex size-2 rounded-full bg-accent" />
+              </span>
+              {site.availability.label}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button
-                asChild
-                className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-6 text-base"
-              >
-                <a href="#portfolio">VER MEUS PROJETOS</a>
+          ) : null}
+
+          <h1 id="inicio-title" className="tracking-tight">
+            <span className="block text-4xl font-semibold text-foreground sm:text-5xl lg:text-6xl">{site.name}</span>
+            <span className="mt-3 block text-2xl font-medium text-accent sm:text-3xl">{site.headline}</span>
+          </h1>
+
+          <p className="mt-4 font-mono text-sm text-muted-foreground">{site.subtitle}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{site.summary}</p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {projects ? (
+              <Button asChild size="lg">
+                <a href={`#${projects.id}`}>
+                  Ver projetos
+                  <ArrowRight aria-hidden="true" />
+                </a>
               </Button>
-              <Button
-                asChild
-                className="border border-accent/80 bg-accent text-accent-foreground hover:bg-accent/80 hover:border-accent/90 hover:text-accent-foreground px-8 py-6 text-base"
-              >
-                <a href="#contact">ENTRAR EM CONTATO</a>
+            ) : null}
+            <Button asChild size="lg" variant="outline">
+              <a href={contact ? `#${contact.id}` : `mailto:${site.email}`}>Entrar em contato</a>
+            </Button>
+            {site.resumeUrl ? (
+              <Button asChild size="lg" variant="ghost">
+                <a href={site.resumeUrl} {...(site.resumeUrl.startsWith("/") ? { download: "" } : { target: "_blank", rel: "noopener noreferrer" })}>
+                  <Download aria-hidden="true" />
+                  Baixar currículo
+                </a>
               </Button>
-            </div>
+            ) : null}
           </div>
 
-          {/* Profile Image */}
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="relative">
-              {/* Glow Effect */}
-              <div className="absolute -inset-4 bg-primary/20 rounded-full blur-3xl" />
-              <div className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-2 border-primary/30">
-                <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  <img
-                    src="/eu.jpg"
-                    alt="Kássio"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
+          <SocialLinks className="mt-8" />
+        </div>
+
+        <div className="relative mx-auto w-44 sm:w-56 lg:w-full lg:max-w-sm">
+          <div aria-hidden="true" className="absolute -inset-3 rounded-[1.75rem] bg-gradient-to-br from-accent/25 via-transparent to-transparent blur-xl" />
+          <div className="relative aspect-square overflow-hidden rounded-2xl border border-border-strong bg-surface-2 shadow-card">
+            <Image
+              src="/eu.jpg"
+              alt={`Foto de ${site.name}`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 384px, (min-width: 640px) 224px, 176px"
+              className="object-cover"
+            />
           </div>
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <ArrowDown className="h-6 w-6 text-muted-foreground" />
-      </div>
+      </Container>
     </section>
   )
 }
