@@ -12,7 +12,7 @@ const colors = {
   border: "#1e2735",
   foreground: "#f0f2f5",
   muted: "#9da5b1",
-  accent: "#1ad1d1",
+  accent: "#eb63c5",
 }
 
 export default function OpengraphImage() {
@@ -27,7 +27,7 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           padding: 80,
           backgroundColor: colors.background,
-          backgroundImage: "radial-gradient(circle at 0% 0%, rgba(26, 209, 209, 0.18), rgba(4, 7, 15, 0) 55%)",
+          backgroundImage: "radial-gradient(circle at 0% 0%, rgba(235, 99, 197, 0.18), rgba(4, 7, 15, 0) 55%)",
           color: colors.foreground,
           fontFamily: "sans-serif",
         }}

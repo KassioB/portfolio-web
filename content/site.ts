@@ -23,12 +23,15 @@ export const site: SiteConfig = {
   },
   about: {
     paragraphs: [
-      "Estudante de Sistemas de Informação no IFAL e estagiário de suporte de TI. Gosto de transformar problemas reais do dia a dia em sistemas que funcionam, do front-end ao banco de dados.",
+      "Sou desenvolvedor full stack e curso Sistemas de Informação no IFAL. Construo aplicações web de ponta a ponta: interfaces em React e Next.js com TypeScript, APIs em Node.js e Express e bancos PostgreSQL modelados com Prisma.",
+      "No front-end, crio interfaces responsivas com componentes reutilizáveis e Tailwind CSS. No back-end, desenvolvo rotas de API, regras de negócio, contas de usuário e comunicação em tempo real com WebSocket, como no xadrez multiplayer Pawnthon Chess.",
+      "Hoje sou estagiário de suporte de TI, o que me ensinou a entender o problema de quem usa o sistema antes de escrever código. Busco uma vaga de desenvolvimento full stack, front-end ou back-end para entregar valor e continuar evoluindo.",
     ],
     facts: [
-      { label: "Formação", value: "Sistemas de Informação · IFAL" },
+      { label: "Vagas de interesse", value: "Full stack · Front-end · Back-end" },
+      { label: "Stack principal", value: "React, Next.js, Node.js e PostgreSQL" },
+      { label: "Formação", value: "Sistemas de Informação · IFAL (previsão 2027)" },
       { label: "Localização", value: "Maceió, AL" },
-      { label: "Foco", value: "Desenvolvimento full stack" },
     ],
   },
   projectsSection: {

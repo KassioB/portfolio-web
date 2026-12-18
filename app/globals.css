@@ -2,9 +2,10 @@
 @import 'tw-animate-css';
 
 /*
-  Design tokens. Tema único escuro (navy, hue 260) com um acento teal.
-  Contraste (WCAG): foreground ≥ 15:1, muted-foreground ≥ 6.8:1 e accent ≥ 8.9:1 em todas as superfícies;
-  accent-foreground sobre accent 10.2:1; borda de campo (--input) 3.5:1.
+  Design tokens. Tema único escuro (navy, hue 260) com um acento roxo-magenta (hue 340),
+  o mesmo tom do tema original, que combina com o fundo roxo da foto do perfil.
+  Contraste (WCAG): foreground ≥ 15:1, muted-foreground ≥ 6.8:1 e accent ≥ 5.7:1 em todas as superfícies;
+  accent-foreground sobre accent 6.6:1; borda de campo (--input) 3.5:1.
 */
 :root {
   color-scheme: dark;
@@ -20,15 +21,15 @@
   --muted-foreground: oklch(0.72 0.02 260);
 
   /* Acento único */
-  --accent: oklch(0.78 0.13 195);
+  --accent: oklch(0.7 0.2 340);
   --accent-foreground: oklch(0.16 0.03 260);
-  --accent-soft: oklch(0.78 0.13 195 / 0.12);
+  --accent-soft: oklch(0.7 0.2 340 / 0.12);
 
   /* Bordas */
   --border: oklch(0.27 0.03 260);
   --border-strong: oklch(0.34 0.03 260);
   --input: oklch(0.52 0.03 260);
-  --ring: oklch(0.78 0.13 195);
+  --ring: oklch(0.7 0.2 340);
 
   --destructive: oklch(0.72 0.17 25);
 
