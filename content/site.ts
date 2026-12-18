@@ -36,6 +36,7 @@ export const site: SiteConfig = {
   },
   projectsSection: {
     emptySlots: 1,
+    initialVisible: 3,
     allProjectsUrl: "https://github.com/KassioB?tab=repositories",
   },
   education: { name: "Instituto Federal de Alagoas (IFAL)" },

@@ -1,5 +1,3 @@
-import { Github } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/ui/reveal"
 import { Section } from "@/components/ui/section"
 import { SectionHeader } from "@/components/ui/section-header"
@@ -21,17 +19,13 @@ export function Projects() {
         description="Uma seleção do que já construí e do que está a caminho."
       />
       <Reveal>
-        <ProjectGrid projects={getSortedProjects()} emptySlots={site.projectsSection.emptySlots} />
+        <ProjectGrid
+          projects={getSortedProjects()}
+          emptySlots={site.projectsSection.emptySlots}
+          initialVisible={site.projectsSection.initialVisible}
+          allProjectsUrl={site.projectsSection.allProjectsUrl}
+        />
       </Reveal>
-      <div className="mt-12 flex justify-center">
-        <Button asChild variant="outline" size="lg">
-          <a href={site.projectsSection.allProjectsUrl} target="_blank" rel="noopener noreferrer">
-            <Github aria-hidden="true" />
-            Ver todos no GitHub
-            <span className="sr-only"> (abre em nova aba)</span>
-          </a>
-        </Button>
-      </div>
     </Section>
   )
 }

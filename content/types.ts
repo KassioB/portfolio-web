@@ -3,6 +3,9 @@ import type { LucideIcon } from "lucide-react"
 /** Ícone de marca no formato do pacote simple-icons (path SVG em viewBox 0 0 24 24). */
 export type BrandIcon = { title: string; path: string; hex: string }
 
+/** Ícone de tecnologia: marca do simple-icons ou, quando a marca não existe lá, um ícone do lucide-react. */
+export type TechIcon = BrandIcon | LucideIcon
+
 // ---------------------------------------------------------------------------
 // Site
 // ---------------------------------------------------------------------------
@@ -33,6 +36,8 @@ export type SiteConfig = {
   projectsSection: {
     /** Quantos cards genéricos "Novo projeto em breve" aparecem no fim. 0 desliga. */
     emptySlots: number
+    /** Quantos projetos aparecem antes do botão "Ver mais". O resto, as vagas e o link do GitHub aparecem ao expandir. */
+    initialVisible: number
     allProjectsUrl: string
   }
   /** Usado no JSON-LD (alumniOf). */

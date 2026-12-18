@@ -48,6 +48,9 @@ export function collectContentErrors(list: Project[] = projects): string[] {
   if (!Number.isInteger(site.projectsSection.emptySlots) || site.projectsSection.emptySlots < 0) {
     errors.push("site.projectsSection.emptySlots: use um número inteiro maior ou igual a 0.")
   }
+  if (!Number.isInteger(site.projectsSection.initialVisible) || site.projectsSection.initialVisible < 1) {
+    errors.push("site.projectsSection.initialVisible: use um número inteiro maior ou igual a 1.")
+  }
 
   // Projetos
   const seen = new Set<string>()

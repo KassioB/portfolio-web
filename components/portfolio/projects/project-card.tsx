@@ -1,8 +1,10 @@
+import { createElement } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ExternalLink, Github } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { getTechIcon } from "@/content/tech-icons"
 import type { Project } from "@/content/types"
 import { cn } from "@/lib/utils"
 import { GeneratedCover, categorySingular } from "./generated-cover"
@@ -14,13 +16,30 @@ export function ProjectMeta({ project }: { project: Project }) {
   return <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground">{parts.join(" · ")}</p>
 }
 
+function TagIcon({ tag }: { tag: string }) {
+  const icon = getTechIcon(tag)
+  if (!icon) return null
+  if ("path" in icon) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 shrink-0 fill-current">
+        <path d={icon.path} />
+      </svg>
+    )
+  }
+  // createElement: o ícone vem de um mapa fixo em /content, não é um componente criado a cada render
+  return createElement(icon, { "aria-hidden": true, className: "size-3.5 shrink-0" })
+}
+
 export function ProjectTags({ tags, max = MAX_TAGS }: { tags: string[]; max?: number }) {
   if (tags.length === 0) return null
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Tecnologias">
       {tags.slice(0, max).map((tag) => (
         <li key={tag}>
-          <Badge>{tag}</Badge>
+          <Badge>
+            <TagIcon tag={tag} />
+            {tag}
+          </Badge>
         </li>
       ))}
     </ul>
