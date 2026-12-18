@@ -42,23 +42,29 @@ export const projects: Project[] = [
   },
   {
     slug: "sigti",
-    title: "SIGTI",
-    summary: "Sistema web de chamados de TI com CRUD e dashboards. Versão pública em preparação.",
+    title: "Atendo (SIGTI)",
+    summary:
+      "Sistema de chamados de TI com fila, quadro, prazos por prioridade e indicadores da equipe. Tem login de demonstração.",
     category: "sistema",
-    status: "coming-soon",
+    status: "published",
     order: 4,
     tags: ["React", "Node.js", "Express", "Prisma", "PostgreSQL", "Docker"],
-    links: {},
+    cover: "/projects/sigti.png",
+    coverAlt: "Tela de login do Atendo com os acessos de demonstração",
+    links: { demo: "https://atendo-qsy3.onrender.com/" },
   },
   {
     slug: "wicklit",
     title: "Wicklit",
-    summary: "App Android de gestão de rotina com sequências (streaks) e pets.",
+    summary:
+      "App Android de hábitos com um pet que acompanha seu streak: a Wick cresce com os dias seguidos e muda de humor. APK no GitHub.",
     category: "mobile",
-    status: "coming-soon",
+    status: "published",
     order: 5,
     tags: ["Kotlin", "Jetpack Compose", "Room", "Firebase"],
-    links: {},
+    cover: "/projects/wicklit.jpg",
+    coverAlt: "Telas do Wicklit: objetivos do dia e progresso do pet Wick",
+    links: { repo: "https://github.com/KassioB/Ritmo" },
   },
 
   /*
